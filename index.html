@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chúc Mừng Năm Mới 2027</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Bước 6: Nhạc Tết (Thay link MP3 của bạn vào src="" hoặc để file nhac.mp3 trong cùng thư mục C:\phong\) -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="nhac.mp3" type="audio/mpeg" />
+  </audio>
+
+  <button id="musicBtn" class="music-btn hidden" title="Bật/Tắt nhạc">🔊</button>
+
+  <!-- BƯỚC 1: Màn đêm sao & trăng khuyết -->
+  <section id="scene-night" class="scene active">
+    <div class="stars" id="stars"></div>
+    <div class="moon"></div>
+
+    <div class="night-content">
+      <p class="subtitle">Có một điều bất ngờ đang chờ...</p>
+      <button id="startBtn" class="btn-start">Chạm để mở ✨</button>
+    </div>
+  </section>
+
+  <!-- BƯỚC 2: Đếm ngược 3 - 2 - 1 -->
+  <section id="scene-countdown" class="scene">
+    <div class="stars" id="stars2"></div>
+    <div id="countNumber" class="count-number">3</div>
+  </section>
+
+  <!-- BƯỚC 3, 4, 5: Background Tết 2027 + Lời chúc + Ảnh người thương -->
+  <section id="scene-tet" class="scene">
+    <div class="tet-bg-pattern"></div>
+    <div id="petals"></div>
+
+    <div class="tet-container">
+      <!-- Bước 3: Tiêu đề Chúc mừng năm mới 2027 -->
+      <div class="card-step active" id="step-3">
+        <div class="lantern lantern-left">🏮</div>
+        <div class="lantern lantern-right">🏮</div>
+        <h1 class="tet-title">Chúc Mừng Năm Mới<br /><span>2027</span></h1>
+        <p class="tet-wish">
+          Năm mới an khang thịnh vượng, vạn sự như ý,<br />
+          mọi dự định đều suôn sẻ và trọn vẹn niềm vui!
+        </p>
+        <button class="btn-next" onclick="nextStep(4)">Tiếp theo 💌</button>
+      </div>
+
+      <!-- Bước 4: Lời thoại gửi người thân thương -->
+      <div class="card-step" id="step-4">
+        <h2 class="step-heading">Gửi người mình thương...</h2>
+        <p class="love-text">
+          Cảm ơn vì đã luôn ở bên cạnh, lắng nghe và đồng hành cùng mình suốt thời gian qua.
+          Chúc năm 2027 sẽ mang đến cho bạn thật nhiều sức khỏe, bình an, luôn mỉm cười thật tươi
+          và gặp toàn những điều dịu dàng nhất!
+        </p>
+        <button class="btn-next" onclick="nextStep(5)">Xem điều cuối cùng 📸</button>
+      </div>
+
+      <!-- Bước 5: Ghép ảnh 1 người + lời thoại bên dưới -->
+      <div class="card-step" id="step-5">
+        <div class="photo-frame">
+          <!-- Thay 'anh.jpg' bằng tên file ảnh bạn bỏ vào thư mục C:\phong\ hoặc dán link ảnh online -->
+          <img src="anh.jpg" alt="Người thân thương" id="personPhoto" />
+        </div>
+        <p class="photo-caption">
+          Mong rằng nụ cười này sẽ luôn rạng rỡ trong năm 2027 và thật nhiều năm sau nữa! ❤️
+        </p>
+        <button class="btn-next btn-outline" onclick="restart()">Xem lại từ đầu ↺</button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const sceneNight = document.getElementById("scene-night");
+    const sceneCountdown = document.getElementById("scene-countdown");
+    const sceneTet = document.getElementById("scene-tet");
+    const countNumber = document.getElementById("countNumber");
+    const startBtn = document.getElementById("startBtn");
+    const bgMusic = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
+
+    // Tạo sao lấp lánh cho màn đêm
+    function createStars(containerId, count = 70) {
+      const container = document.getElementById(containerId);
+      for (let i = 0; i < count; i++) {
+        const star = document.createElement("div");
+        star.className = "star";
+        star.style.left = Math.random() * 100 + "%";
+        star.style.top = Math.random() * 100 + "%";
+        const size = Math.random() * 2.5 + 1;
+        star.style.width = size + "px";
+        star.style.height = size + "px";
+        star.style.animationDelay = Math.random() * 3 + "s";
+        star.style.animationDuration = Math.random() * 2 + 1.5 + "s";
+        container.appendChild(star);
+      }
+    }
+
+    // Tạo hoa mai / hoa đào rơi ở màn Tết
+    function createPetals() {
+      const container = document.getElementById("petals");
+      container.innerHTML = "";
+      const symbols = ["🌸", "🌼", "✨", "🧧"];
+      for (let i = 0; i < 22; i++) {
+        const petal = document.createElement("div");
+        petal.className = "petal";
+        petal.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        petal.style.left = Math.random() * 100 + "%";
+        petal.style.fontSize = Math.random() * 14 + 14 + "px";
+        petal.style.animationDuration = Math.random() * 4 + 4 + "s";
+        petal.style.animationDelay = Math.random() * 5 + "s";
+        container.appendChild(petal);
+      }
+    }
+
+    createStars("stars", 80);
+    createStars("stars2", 50);
+
+    // Bật/tắt nhạc
+    musicBtn.addEventListener("click", () => {
+      if (bgMusic.paused) {
+        bgMusic.play().catch(() => {});
+        musicBtn.textContent = "🔊";
+      } else {
+        bgMusic.pause();
+        musicBtn.textContent = "🔇";
+      }
+    });
+
+    // Bắt đầu: Phát nhạc -> Đếm ngược 3, 2, 1 -> Chuyển sang màn Tết
+    startBtn.addEventListener("click", () => {
+      bgMusic.play().then(() => {
+        musicBtn.classList.remove("hidden");
+        musicBtn.textContent = "🔊";
+      }).catch(() => {
+        musicBtn.classList.remove("hidden");
+        musicBtn.textContent = "🔇";
+      });
+
+      sceneNight.classList.remove("active");
+      sceneCountdown.classList.add("active");
+
+      let current = 3;
+      countNumber.textContent = current;
+      countNumber.classList.remove("pop");
+      void countNumber.offsetWidth;
+      countNumber.classList.add("pop");
+
+      const timer = setInterval(() => {
+        current--;
+        if (current > 0) {
+          countNumber.textContent = current;
+          countNumber.classList.remove("pop");
+          void countNumber.offsetWidth;
+          countNumber.classList.add("pop");
+        } else {
+          clearInterval(timer);
+          sceneCountdown.classList.remove("active");
+          sceneTet.classList.add("active");
+          createPetals();
+          nextStep(3);
+        }
+      }, 1000);
+    });
+
+    function nextStep(stepNum) {
+      document.querySelectorAll(".card-step").forEach((el) => {
+        el.classList.remove("active");
+      });
+      document.getElementById("step-" + stepNum).classList.add("active");
+    }
+
+    function restart() {
+      sceneTet.classList.remove("active");
+      sceneNight.classList.add("active");
+    }
+  </script>
+</body>
+</html>
